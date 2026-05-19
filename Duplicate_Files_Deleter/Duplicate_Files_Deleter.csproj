@@ -1,0 +1,187 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7021F5F5-630C-4791-A418-B7DA1598D059}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Duplicate_Files_Deleter</RootNamespace>
+    <AssemblyName>Duplicate_Files_Deleter</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <StartupObject>DuplicateFilesDeleter.Program</StartupObject>
+    <TargetFrameworkProfile />
+    <NoWin32Manifest>False</NoWin32Manifest>
+    <AllowUnsafeBlocks>False</AllowUnsafeBlocks>
+    <NoStdLib>False</NoStdLib>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <IntermediateOutputPath>obj\$(Configuration)\</IntermediateOutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>Full</DebugType>
+    <Optimize>False</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>PdbOnly</DebugType>
+    <Optimize>True</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+    <BaseIntermediateOutputPath>obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Platform)' == 'AnyCPU' ">
+    <BaseAddress>4194304</BaseAddress>
+    <RegisterForComInterop>False</RegisterForComInterop>
+    <GenerateSerializationAssemblies>Auto</GenerateSerializationAssemblies>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+    <BaseIntermediateOutputPath>obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration.Install" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="taglib-sharp">
+      <HintPath>C:\Duplicate Files Deleter\taglib-sharp.dll</HintPath>
+    </Reference>
+    <Reference Include="WinShell">
+      <HintPath>C:\Duplicate Files Deleter\WinShell.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="config\FileSearchConfig.cs" />
+    <Compile Include="config\LoggingConfig.cs" />
+    <Compile Include="config\SystemSetting.cs" />
+    <Compile Include="DuplicateFilesDeleter3\Constants.cs" />
+    <Compile Include="DuplicateFilesDeleter3\EditFilter.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DuplicateFilesDeleter3\EditFilter.Designer.cs">
+      <DependentUpon>EditFilter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DuplicateFilesDeleter3\Expired.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DuplicateFilesDeleter3\Expired.Designer.cs">
+      <DependentUpon>Expired.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DuplicateFilesDeleter3\FilterTypesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DuplicateFilesDeleter3\FilterTypesForm.Designer.cs">
+      <DependentUpon>FilterTypesForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DuplicateFilesDeleter3\MoveForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DuplicateFilesDeleter3\MoveForm.Designer.cs">
+      <DependentUpon>MoveForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DuplicateFilesDeleter3\RenameForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DuplicateFilesDeleter3\RenameForm.Designer.cs">
+      <DependentUpon>RenameForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DuplicateFilesDeleter3\SettingForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DuplicateFilesDeleter3\SettingForm.Designer.cs">
+      <DependentUpon>SettingForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DuplicateFilesDeleter3\SiteInfo.cs" />
+    <Compile Include="DuplicateFilesDeleter\Finding\DuplicateFile.cs" />
+    <Compile Include="DuplicateFilesDeleter\Finding\FileFinder.cs" />
+    <Compile Include="DuplicateFilesDeleter\Finding\FindFilters.cs" />
+    <Compile Include="DuplicateFilesDeleter\Finding\FindSummary.cs" />
+    <Compile Include="DuplicateFilesDeleter\Finding\InsertListViewHandle.cs" />
+    <Compile Include="DuplicateFilesDeleter\Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DuplicateFilesDeleter\Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DuplicateFilesDeleter\Form2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DuplicateFilesDeleter\Form2.Designer.cs">
+      <DependentUpon>Form2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DuplicateFilesDeleter\FormRegistration.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DuplicateFilesDeleter\FormRegistration.Designer.cs">
+      <DependentUpon>FormRegistration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DuplicateFilesDeleter\InstallerClass.cs" />
+    <Compile Include="DuplicateFilesDeleter\Program.cs" />
+    <Compile Include="DuplicateFilesDeleter\Resource1.Designer.cs">
+      <DependentUpon>Resource1.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="DuplicateFilesDeleter\ScanFileManager.cs" />
+    <Compile Include="DuplicateFilesDeleter\Validator.cs" />
+    <Compile Include="IniFiles.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TrialVerify.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="DuplicateFilesDeleter3\EditFilter.resx">
+      <DependentUpon>EditFilter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DuplicateFilesDeleter3\Expired.resx">
+      <DependentUpon>Expired.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DuplicateFilesDeleter3\FilterTypesForm.resx">
+      <DependentUpon>FilterTypesForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DuplicateFilesDeleter3\MoveForm.resx">
+      <DependentUpon>MoveForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DuplicateFilesDeleter3\RenameForm.resx">
+      <DependentUpon>RenameForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DuplicateFilesDeleter3\SettingForm.resx">
+      <DependentUpon>SettingForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DuplicateFilesDeleter\Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DuplicateFilesDeleter\Form2.resx">
+      <DependentUpon>Form2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DuplicateFilesDeleter\FormRegistration.resx">
+      <DependentUpon>FormRegistration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DuplicateFilesDeleter\Resource1.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resource1.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.manifest" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
